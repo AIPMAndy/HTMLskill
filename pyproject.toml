@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Python-first HTML generation framework"
 readme = "README.md"
 requires-python = ">=3.8"
+dependencies = ["jinja2>=3.1.0"]
 license = {text = "MIT"}
 keywords = ["html", "generator", "python", "design-system", "web"]
 authors = [
