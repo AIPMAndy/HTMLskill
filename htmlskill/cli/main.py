@@ -72,7 +72,7 @@ if __name__ == "__main__":
     print("✅ Generated: output/index.html")
 '''
 
-    (project_path / "app.py").write_text(app_content)
+    (project_path / "app.py").write_text(app_content, encoding="utf-8")
 
     # Create config file
     config_content = '''"""HTMLSkill configuration."""
@@ -92,7 +92,7 @@ config = {
 }
 '''
 
-    (project_path / "htmlskill.config.py").write_text(config_content)
+    (project_path / "htmlskill.config.py").write_text(config_content, encoding="utf-8")
 
     # Create README
     readme_content = f'''# {project_name}
@@ -117,7 +117,7 @@ open output/index.html
 - `output/` - Generated HTML files
 '''
 
-    (project_path / "README.md").write_text(readme_content)
+    (project_path / "README.md").write_text(readme_content, encoding="utf-8")
 
     click.echo(f"✅ Created project: {project_name}")
     click.echo(f"\n📁 Project structure:")

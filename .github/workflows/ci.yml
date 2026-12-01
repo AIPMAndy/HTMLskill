@@ -8,7 +8,11 @@ on:
 
 jobs:
   test:
-    runs-on: ${{ matrix.os }}
+    # GitHub provides Linux x64 builds of Python 3.8 and 3.9 on Ubuntu 24.04.
+    runs-on: >-
+      ${{ matrix.os == 'ubuntu-latest' &&
+          (matrix.python-version == '3.8' || matrix.python-version == '3.9') &&
+          'ubuntu-24.04' || matrix.os }}
     strategy:
       matrix:
         os: [ubuntu-latest, macos-latest, windows-latest]
@@ -29,6 +33,17 @@ jobs:
 
     - name: Run tests
       run: pytest tests/ -v --cov=htmlskill --cov-report=xml
+
+    - name: Verify the installed CLI in a clean environment
+      if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+      run: |
+        python -m venv "$RUNNER_TEMP/htmlskill-cli"
+        "$RUNNER_TEMP/htmlskill-cli/bin/python" -m pip install .
+        cd "$RUNNER_TEMP"
+        htmlskill_bin="$RUNNER_TEMP/htmlskill-cli/bin/htmlskill"
+        "$htmlskill_bin" --help
+        "$htmlskill_bin" init "测试项目-🚀"
+        test -f "测试项目-🚀/app.py"
 
     - name: Upload coverage
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'

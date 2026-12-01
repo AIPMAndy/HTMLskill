@@ -8,6 +8,7 @@ version = "0.1.0"
 description = "Python-first HTML generation framework"
 readme = "README.md"
 requires-python = ">=3.8"
+dependencies = ["jinja2>=3.1.0", "click>=8.1.0"]
 license = {text = "MIT"}
 keywords = ["html", "generator", "python", "design-system", "web"]
 authors = [
@@ -27,7 +28,12 @@ classifiers = [
     "Topic :: Text Processing :: Markup :: HTML",
 ]
 
+[project.scripts]
+htmlskill = "htmlskill.cli.main:cli"
+
 [project.optional-dependencies]
+# Preserve the documented htmlskill[cli] install now that Click is a core dependency.
+cli = []
 dev = [
     "pytest>=7.0",
     "pytest-cov>=4.0",
