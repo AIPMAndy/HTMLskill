@@ -27,16 +27,17 @@ def test_cli_version():
 def test_cli_init():
     runner = CliRunner()
     with runner.isolated_filesystem():
-        result = runner.invoke(cli, ["init", "test-project"])
+        project_name = "测试项目-🚀"
+        result = runner.invoke(cli, ["init", project_name])
         assert result.exit_code == 0
         assert "Created project" in result.output
 
         # Check project structure
-        project_path = Path("test-project")
+        project_path = Path(project_name)
         assert project_path.exists()
-        assert (project_path / "app.py").exists()
+        assert "🚀" in (project_path / "app.py").read_text(encoding="utf-8")
         assert (project_path / "htmlskill.config.py").exists()
-        assert (project_path / "README.md").exists()
+        assert project_name in (project_path / "README.md").read_text(encoding="utf-8")
         assert (project_path / "assets").exists()
         assert (project_path / "output").exists()
 
