@@ -34,6 +34,17 @@ jobs:
     - name: Run tests
       run: pytest tests/ -v --cov=htmlskill --cov-report=xml
 
+    - name: Verify the installed CLI in a clean environment
+      if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+      run: |
+        python -m venv "$RUNNER_TEMP/htmlskill-cli"
+        "$RUNNER_TEMP/htmlskill-cli/bin/python" -m pip install .
+        cd "$RUNNER_TEMP"
+        htmlskill_bin="$RUNNER_TEMP/htmlskill-cli/bin/htmlskill"
+        "$htmlskill_bin" --help
+        "$htmlskill_bin" init "测试项目-🚀"
+        test -f "测试项目-🚀/app.py"
+
     - name: Upload coverage
       if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
       uses: codecov/codecov-action@v4
